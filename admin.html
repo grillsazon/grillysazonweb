@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Panel de Administración</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+  <style>
+    body{font-family:'Inter',system-ui; background:#0f0f10; color:#f3f5f7; margin:0}
+    header{position:sticky;top:0;background:#111316;border-bottom:1px solid #26272b;padding:14px 18px;display:flex;justify-content:space-between;align-items:center}
+    .container{max-width:1100px;margin:0 auto;padding:18px}
+    h1,h2{margin:8px 0 12px}
+    .row{display:flex;gap:12px;flex-wrap:wrap}
+    .card{background:#17181b;border:1px solid #26272b;border-radius:12px;padding:14px;flex:1;min-width:280px}
+    label{font-size:12px;color:#a9adb8}
+    input,textarea,select{width:100%;padding:10px 12px;background:#111316;color:#f3f5f7;border:1px solid #26272b;border-radius:10px}
+    .btn{padding:10px 14px;border-radius:10px;border:1px solid #26272b;background:#23262d;color:#fff;cursor:pointer}
+    .btn.primary{background:#36d399;border:0;color:#0b0d0e;font-weight:700}
+    .grid{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
+    .item{background:#111316;border:1px solid #26272b;border-radius:10px;padding:10px}
+    .item input,.item textarea{font-size:13px}
+    .muted{color:#a9adb8;font-size:13px}
+  </style>
+</head>
+<body>
+  <header>
+    <strong>Panel — Combos & Promos</strong>
+    <div>
+      <a class="btn" href="index.html">Ver sitio</a>
+      <button class="btn" onclick="resetLocal()">Restablecer</button>
+      <button class="btn primary" onclick="saveLocal()">Guardar</button>
+    </div>
+  </header>
+  <div class="container">
+    <div class="row">
+      <div class="card">
+        <h2>Datos del Negocio</h2>
+        <label>Nombre de marca</label>
+        <input id="brand" placeholder="Tu Marca">
+        <label style="margin-top:8px">WhatsApp (+507…)</label>
+        <input id="wa" placeholder="+50760000000">
+        <label style="margin-top:8px">Teléfono (texto visible)</label>
+        <input id="phone" placeholder="+507 0000-0000">
+        <div class="row" style="margin-top:8px">
+          <div class="card" style="flex:1">
+            <label>Instagram</label><input id="ig" placeholder="https://instagram.com/tu_marca">
+            <label style="margin-top:8px">TikTok</label><input id="tt" placeholder="https://tiktok.com/@tu_marca">
+            <label style="margin-top:8px">Facebook</label><input id="fb" placeholder="https://facebook.com/tu_marca">
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <h2>Ubicación & Horario</h2>
+        <label>Dirección</label><input id="address" placeholder="Calle Principal, Ciudad de Panamá">
+        <label style="margin-top:8px">Horario</label><input id="opening" placeholder="Lun–Jue 11:00–21:00 · Vie–Dom 11:00–23:00">
+        <label style="margin-top:8px">Buscar en mapa (Maps query)</label><input id="mapsQuery" placeholder="Ciudad de Panamá">
+        <p class="muted">*El mapa se actualiza con esta búsqueda (no requiere API key).</p>
+      </div>
+    </div>
+
+    <h2 style="margin-top:18px">Promociones</h2>
+    <div id="promos" class="grid"></div>
+    <button class="btn" onclick="addPromo()">Añadir promo</button>
+
+    <h2 style="margin-top:18px">Combos</h2>
+    <div id="combos" class="grid"></div>
+    <button class="btn" onclick="addCombo()">Añadir combo</button>
+
+    <h2 style="margin-top:18px">Bandejas</h2>
+    <div id="trays" class="grid"></div>
+    <button class="btn" onclick="addTray()">Añadir bandeja</button>
+
+    <p class="muted" style="margin-top:14px">Al presionar <strong>Guardar</strong>, el sitio tomará estos datos automáticamente (se guardan en este navegador).</p>
+  </div>
+
+<script>
+const LS_SETTINGS='site_settings';
+const LS_DATA='site_data'; // combos/trays/promos overrides
+
+function el(tag, attrs={}, children=[]){
+  const e=document.createElement(tag);
+  Object.entries(attrs).forEach(([k,v])=>{ if(k==='class') e.className=v; else e.setAttribute(k,v); });
+  (Array.isArray(children)?children:[children]).forEach(c=>{
+    if(typeof c==='string') e.appendChild(document.createTextNode(c)); else if(c) e.appendChild(c);
+  });
+  return e;
+}
+
+async function load(){
+  // fetch defaults
+  const resp = await fetch('data/combos.json'); const base = await resp.json();
+  // apply local overrides if present
+  const savedSettings = JSON.parse(localStorage.getItem(LS_SETTINGS)||'null');
+  const savedData = JSON.parse(localStorage.getItem(LS_DATA)||'null');
+  const settings = savedSettings || base.settings || {};
+  const data = savedData || {promos: base.promos||[], combos: base.combos||[], trays: base.trays||[]};
+  // fill fields
+  document.getElementById('brand').value = base.brand || settings.brand || 'Tu Marca';
+  document.getElementById('wa').value = settings.whatsapp || '+50760000000';
+  document.getElementById('phone').value = settings.phone || '+507 0000-0000';
+  document.getElementById('ig').value = (settings.socials&&settings.socials.ig)||'';
+  document.getElementById('tt').value = (settings.socials&&settings.socials.tt)||'';
+  document.getElementById('fb').value = (settings.socials&&settings.socials.fb)||'';
+  document.getElementById('address').value = settings.address || 'Calle Principal, Ciudad de Panamá';
+  document.getElementById('opening').value = settings.opening || 'Lun–Jue 11:00–21:00 · Vie–Dom 11:00–23:00';
+  document.getElementById('mapsQuery').value = settings.mapsQuery || 'Ciudad de Panamá';
+  // lists
+  renderList('promos', data.promos, promoCard);
+  renderList('combos', data.combos, comboCard);
+  renderList('trays', data.trays, comboCard);
+}
+
+function renderList(containerId, arr, cardFn){
+  const cont = document.getElementById(containerId); cont.innerHTML='';
+  arr.forEach((item,idx)=> cont.appendChild(cardFn(item, arr, idx)) );
+}
+
+function promoCard(item, arr, idx){
+  const wrap = el('div', {class:'item'});
+  wrap.append(
+    el('label',{},'Tipo (ej. 2x1, Descuento)'),
+    el('input',{value:item.type||'', oninput:'this.nextSibling.nextSibling.value=this.value'}),
+    el('label',{},'Título'),
+    el('input',{value:item.title||''}),
+    el('label',{},'Descripción'),
+    el('textarea',{rows:'3'}, item.description||''),
+    el('div',{},[
+      el('button',{class:'btn', onclick:`moveUp('promos',${idx})`},'↑'),
+      el('button',{class:'btn', onclick:`moveDown('promos',${idx})`, style:'margin-left:6px'},'↓'),
+      el('button',{class:'btn', onclick:`removeItem('promos',${idx})`, style:'margin-left:6px'},'Eliminar')
+    ])
+  );
+  return wrap;
+}
+
+function comboCard(item, arr, idx){
+  const wrap = el('div', {class:'item'});
+  wrap.append(
+    el('label',{},'Título'), el('input',{value:item.title||''}),
+    el('label',{},'Descripción'), el('textarea',{rows:'3'}, item.description||''),
+    el('label',{},'Categoría (ej. Pollo, Parrilla, Hamburguesas, Bandejas)'), el('input',{value:item.category||''}),
+    el('label',{},'Precio'), el('input',{value:item.price||0}),
+    el('label',{},'Imagen (ruta en assets/)'), el('input',{value:item.image||'assets/imagen.jpg'}),
+    el('label',{},'Tag de promo (ej. Nuevo, -15%)'), el('input',{value:(item.promo&&item.promo.tag)||''}),
+    el('label',{},'Descuento (0.10 para 10%)'), el('input',{value:(item.promo&&item.promo.discount)||''}),
+    el('div',{},[
+      el('button',{class:'btn', onclick:`moveUp('${findSection(arr)}',${idx})`},'↑'),
+      el('button',{class:'btn', onclick:`moveDown('${findSection(arr)}',${idx})`, style:'margin-left:6px'},'↓'),
+      el('button',{class:'btn', onclick:`removeItem('${findSection(arr)}',${idx})`, style:'margin-left:6px'},'Eliminar')
+    ])
+  );
+  return wrap;
+}
+function findSection(arr){ return (arr===state.promos)?'promos':(arr===state.combos)?'combos':'trays'; }
+
+let baseData=null;
+let state = {promos:[], combos:[], trays:[]};
+
+async function saveLocal(){
+  // read fields
+  const settings = {
+    brand: document.getElementById('brand').value,
+    whatsapp: document.getElementById('wa').value,
+    phone: document.getElementById('phone').value,
+    socials: { ig:document.getElementById('ig').value, tt:document.getElementById('tt').value, fb:document.getElementById('fb').value },
+    address: document.getElementById('address').value,
+    opening: document.getElementById('opening').value,
+    mapsQuery: document.getElementById('mapsQuery').value
+  };
+  // collect lists from DOM
+  const parseItems = (containerId, isCombo)=>{
+    const nodes = Array.from(document.getElementById(containerId).children);
+    return nodes.map(n=>{
+      const inputs = n.querySelectorAll('input, textarea');
+      if(containerId==='promos'){
+        return {type: inputs[0].value, title: inputs[1].value, description: inputs[2].value};
+      }else{
+        const [title,desc,cat,price,image,tag,disc] = Array.from(inputs).map(i=>i.value);
+        const promo = (tag||disc)? { tag: tag||undefined, discount: disc? parseFloat(disc): undefined } : undefined;
+        return {title, description:desc, category:cat, price: parseFloat(price||0), image, promo};
+      }
+    });
+  };
+  const data = {
+    promos: parseItems('promos'),
+    combos: parseItems('combos', true),
+    trays: parseItems('trays', true)
+  };
+  localStorage.setItem('site_settings', JSON.stringify(settings));
+  localStorage.setItem('site_data', JSON.stringify(data));
+  alert('Guardado. Abre "Ver sitio" y recarga para ver los cambios.');
+}
+
+function resetLocal(){
+  if(confirm('Esto borrará los cambios guardados en este navegador.')){
+    localStorage.removeItem('site_settings');
+    localStorage.removeItem('site_data');
+    location.reload();
+  }
+}
+
+// List helpers
+function getArrayById(id){ return state[id]; }
+function setArrayById(id, arr){ state[id]=arr; renderList(id, arr, id==='promos'?promoCard:comboCard); }
+
+function addPromo(){ const arr = state.promos; arr.push({type:'Descuento', title:'Nueva promo', description:'Descripción'}); setArrayById('promos', arr); }
+function addCombo(){ const arr = state.combos; arr.push({title:'Nuevo combo', description:'Descripción', category:'Pollo', price:9.99, image:'assets/hamburguesa.jpg'}); setArrayById('combos', arr); }
+function addTray(){ const arr = state.trays; arr.push({title:'Nueva bandeja', description:'Descripción', category:'Bandejas', price:15.99, image:'assets/bandeja-familiar.jpg'}); setArrayById('trays', arr); }
+function removeItem(section, idx){ const arr=getArrayById(section); arr.splice(idx,1); setArrayById(section,arr); }
+function moveUp(section, idx){ if(idx<=0) return; const arr=getArrayById(section); [arr[idx-1],arr[idx]]=[arr[idx],arr[idx-1]]; setArrayById(section,arr); }
+function moveDown(section, idx){ const arr=getArrayById(section); if(idx>=arr.length-1) return; [arr[idx+1],arr[idx]]=[arr[idx],arr[idx+1]]; setArrayById(section,arr); }
+
+(async ()=>{
+  const resp = await fetch('data/combos.json'); baseData = await resp.json();
+  state.promos = JSON.parse(localStorage.getItem('site_data')||'{}').promos || baseData.promos || [];
+  state.combos = JSON.parse(localStorage.getItem('site_data')||'{}').combos || baseData.combos || [];
+  state.trays  = JSON.parse(localStorage.getItem('site_data')||'{}').trays  || baseData.trays  || [];
+  await load();
+})();
+</script>
+</body>
+</html>

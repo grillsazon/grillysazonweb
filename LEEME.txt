@@ -1,0 +1,9 @@
+
+LISTO PARA USAR — SIN TOCAR CÓDIGO
+1) Doble clic en Iniciar_servidor.bat  → se abre http://localhost:5500
+2) Para editar TODO sin código: doble clic en Abrir_panel.bat
+   - Cambia marca, WhatsApp, redes, dirección, horarios, mapa
+   - Agrega/edita/borras Promos, Combos y Bandejas
+   - Presiona GUARDAR → el sitio toma los datos (se guardan en este navegador)
+3) Si quieres volver a los valores originales: botón RESTABLECER en el Panel.
+4) Mapas sin API key. Cambia el texto “Maps query” para ubicar tu local.

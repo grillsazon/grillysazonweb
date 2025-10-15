@@ -1,0 +1,50 @@
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#0f0f10;--card:#17181b;--muted:#a9adb8;--text:#f3f5f7;--accent:#36d399;--accent-2:#fde047;--border:#26272b;}
+html,body{height:100%}
+body{font-family:'Inter',system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;color:var(--text);background:radial-gradient(1000px 600px at 80% -10%, #1f2026 0%, #0f0f10 50%)}
+.container{max-width:1100px;margin:0 auto;padding:0 16px}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
+.topbar{position:sticky;top:0;z-index:50;background:rgba(15,15,16,.8);backdrop-filter:blur(10px);border-bottom:1px solid var(--border)}
+.topbar .container{display:flex;align-items:center;justify-content:space-between;height:64px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.2px}
+.logo{width:28px;height:28px}
+.nav{display:flex;gap:16px;align-items:center}
+.nav a{color:var(--text);text-decoration:none;opacity:.85}
+.nav a:hover{opacity:1}
+.hamburger{display:none;background:none;border:none;color:var(--text);font-size:24px}
+.btn{display:inline-flex;align-items:center;justify-content:center;padding:12px 16px;border-radius:10px;font-weight:600;text-decoration:none;border:1px solid var(--border)}
+.btn.primary{background:var(--accent);color:#0b0d0e;border-color:transparent}
+.btn.secondary{background:#23262d;color:var(--text)}
+.btn.ghost{background:transparent;color:var(--text)}
+.hero{padding:72px 0;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0));border-bottom:1px solid var(--border)}
+.hero h1{font-size:40px;line-height:1.1;margin-bottom:12px}
+.hero p{color:var(--muted);max-width:680px;margin-bottom:16px}
+.hero .cta{display:flex;gap:12px;margin-bottom:14px}
+.badges{display:flex;gap:10px;flex-wrap:wrap}
+.badges span{background:var(--accent-2);color:#111;padding:6px 10px;border-radius:100px;font-size:13px;font-weight:700}
+section{padding:40px 0}
+.section-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-bottom:12px}
+.filters{display:flex;gap:10px;align-items:center}
+.filters select,.filters input{padding:10px 12px;background:#111316;border:1px solid var(--border);color:var(--text);border-radius:10px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.card img{width:100%;height:160px;object-fit:cover;background:#0b0c0f}
+.card .content{padding:12px}
+.card h3{font-size:18px;margin-bottom:4px}
+.card p{font-size:14px;color:var(--muted);margin-bottom:8px;min-height:40px}
+.price{display:flex;align-items:baseline;gap:8px;margin-top:auto}
+.price .now{font-size:18px;font-weight:800}
+.price .old{font-size:14px;color:#aaa;text-decoration:line-through}
+.tag{position:absolute;top:10px;left:10px;background:#111;color:#fff;border:1px solid var(--border);padding:6px 8px;border-radius:100px;font-size:12px;}
+.promo-card{display:flex;gap:14px;align-items:center;background:var(--card);border:1px solid var(--border);border-radius:14px;padding:12px}
+.promo-card .pill{background:#1f2937;border:1px solid var(--border);padding:6px 10px;border-radius:999px;font-size:12px}
+.promo-grid{display:grid;gap:12px}
+.location-wrap{display:grid;grid-template-columns:1.2fr 1fr;gap:16px;align-items:start}
+.map{width:100%;min-height:260px;border:1px solid var(--border);border-radius:12px}
+.form-grid{display:grid;gap:10px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.form-grid textarea{grid-column:span 2}
+input,textarea{background:#111316;border:1px solid var(--border);color:var(--text);padding:10px 12px;border-radius:10px}
+.small{color:var(--muted);margin-top:8px;font-size:13px}
+.footer{border-top:1px solid var(--border);padding:24px 0;color:var(--muted)}
+.footer .container{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.footer a{color:var(--muted)} .footer a:hover{color:var(--text)}
+@media (max-width:860px){.nav{display:none}.hamburger{display:block}.location-wrap{grid-template-columns:1fr}.form-grid{grid-template-columns:1fr}}

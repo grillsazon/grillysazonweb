@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tu Marca - Combos & Promociones</title>
+  <meta name="description" content="Explora combos, promociones y bandejas para compartir. Pide por WhatsApp o recoge en tienda.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="container">
+    <div class="brand">
+      <img src="assets/logo.svg" alt="Logo" class="logo">
+      <span id="brand-name">Tu Marca</span>
+    </div>
+    <nav class="nav">
+      <a href="#combos">Combos</a>
+      <a href="#promos">Promociones</a>
+      <a href="#menu">Bandejas</a>
+      <a href="#ubicacion">Ubicación</a>
+      <a href="admin.html" class="btn secondary" style="margin-right:6px">Panel</a>
+      <a href="#contacto" class="btn primary">Pedir por WhatsApp</a>
+    </nav>
+    <button class="hamburger" aria-label="Abrir menú" onclick="toggleMenu()">☰</button>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="container">
+    <h1>Come bien, comparte mejor</h1>
+    <p>Combos y bandejas listos para compartir en familia o con amigos. Calidad, precio justo y sabor 🔥</p>
+    <div class="cta">
+      <a class="btn primary" id="whatsapp-cta" href="#" target="_blank" rel="noopener">Pedir ahora</a>
+      <a class="btn ghost" href="#combos">Ver combos</a>
+    </div>
+    <div class="badges">
+      <span>2x1 Semanal</span>
+      <span>Recoge en tienda</span>
+      <span>Delivery con partners</span>
+    </div>
+  </div>
+</section>
+
+<section id="promos" class="promos">
+  <div class="container">
+    <h2>Promociones activas</h2>
+    <div id="promos-list" class="promo-grid"></div>
+  </div>
+</section>
+
+<section id="combos" class="combos">
+  <div class="container">
+    <div class="section-head">
+      <h2>Combos destacados</h2>
+      <div class="filters">
+        <select id="filter-category" aria-label="Filtrar por categoría">
+          <option value="all">Todas las categorías</option>
+        </select>
+        <select id="filter-price" aria-label="Filtrar por precio">
+          <option value="all">Todos los precios</option>
+          <option value="low">Hasta $8</option>
+          <option value="mid">$8 - $12</option>
+          <option value="high">$12+</option>
+        </select>
+        <input id="search" type="search" placeholder="Buscar combo (ej. pollo, parrilla)">
+      </div>
+    </div>
+    <div id="combos-grid" class="grid"></div>
+  </div>
+</section>
+
+<section id="menu" class="menu">
+  <div class="container">
+    <h2>Bandejas para compartir</h2>
+    <p>Perfectas para 2–5 personas. Agrega adicionales y arma tu experiencia.</p>
+    <div id="trays-grid" class="grid"></div>
+  </div>
+</section>
+
+<section id="ubicacion" class="location">
+  <div class="container">
+    <h2>Ubicación & Horario</h2>
+    <div class="location-wrap">
+      <div>
+        <p id="address"><strong>Dirección:</strong> Calle Principal, Ciudad de Panamá (actualiza aquí)</p>
+        <p id="opening"><strong>Horario:</strong> Lun–Jue 11:00–21:00 · Vie–Dom 11:00–23:00</p>
+        <p id="phone"><strong>Tel:</strong> +507 0000-0000</p>
+        <div class="cta-row">
+          <a class="btn secondary" id="maps-link" href="https://maps.google.com/?q=Ciudad%20de%20Panam%C3%A1" target="_blank" rel="noopener">Abrir en Google Maps</a>
+          <a class="btn primary" id="whatsapp-cta-2" href="#" target="_blank" rel="noopener">Pedir por WhatsApp</a>
+        </div>
+      </div>
+      <iframe class="map" id="maps-iframe" loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade"
+        src="https://www.google.com/maps?q=Ciudad%20de%20Panam%C3%A1&output=embed">
+      </iframe>
+    </div>
+  </div>
+</section>
+
+<section id="contacto" class="contact">
+  <div class="container">
+    <h2>¿Tienes un evento?</h2>
+    <p>Escríbenos para cotizar bandejas, cumpleaños y combos corporativos.</p>
+    <form id="contact-form" onsubmit="return submitForm(event)">
+      <div class="form-grid">
+        <input type="text" id="name" placeholder="Tu nombre" required>
+        <input type="tel" id="phoneField" placeholder="WhatsApp (+507…)" required>
+        <input type="email" id="email" placeholder="Email (opcional)">
+        <input type="text" id="people" placeholder="Personas (ej. 4–6)">
+        <textarea id="message" rows="4" placeholder="Cuéntanos qué necesitas…"></textarea>
+      </div>
+      <button class="btn primary" type="submit">Enviar por WhatsApp</button>
+    </form>
+    <p class="small">*Este formulario abre WhatsApp con tu mensaje prellenado. No guardamos datos.</p>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <div class="brand">
+      <img src="assets/logo.svg" alt="Logo" class="logo">
+      <span id="brand-footer">Tu Marca</span>
+    </div>
+    <div class="legal">
+      <span>© <span id="year"></span> <span id="brand-legal">Tu Marca</span>. Todos los derechos reservados.</span>
+      <a href="#" id="ig">Instagram</a>
+      <a href="#" id="tt">TikTok</a>
+      <a href="#" id="fb">Facebook</a>
+    </div>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
